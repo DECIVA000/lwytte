@@ -485,9 +485,7 @@ function pushThree(arr) {
     ['E/e′ sep/lat', `${S.der.ee_sep.a}/${S.der.ee_lat.a}`, ''],
     ['E/e′ average', S.der.ee_avg.a, ''],
     ['TR Vmax', S.context.tr_unmeasurable ? 'Unmeasurable' : S.d.tr_vmax_ms, 'm/s'],
-    ['Selected RAP', S.d.rap_mmHg, 'mmHg'],
     ['Estimated PASP', S.der.pasp_est.a, 'mmHg'],
-    ['Pulmonary vein S/D ≤0.67', S.d.pulmonary_vein_sd_confirmed === true ? 'Yes' : S.d.pulmonary_vein_sd_confirmed === false ? 'No' : 'Unavailable', ''],
 
     // 行 2
     ['LVOT Vmax', S.d.lvot_vmax_ms, 'm/s'],

@@ -176,7 +176,7 @@
     if (elevated === null && ['normal', 'high'].includes(context.supplemental_lap)) {
       elevated = context.supplemental_lap === 'high';
     }
-    if (elevated === null) return result('Indeterminate', 'Indeterminate', 'No reliable second-stage criterion; obtain measured LAVi, confirmed pulmonary vein S/D ≤0.67, or supplemental assessment');
+    if (elevated === null) return result('Indeterminate', 'Indeterminate', 'No reliable second-stage criterion; obtain measured LAVi or supplemental assessment');
     return elevated ? highLAP() : result('Grade 1', 'Normal');
   }
 
