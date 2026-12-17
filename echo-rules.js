@@ -100,12 +100,12 @@
   function joinEnglish(items) {
     return items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`;
   }
-  function regStatus(r, findings) {
+  function regWarnings(r) {
     const unknown = regurgitations.filter(([key]) => r[`${key}_grade`] === 'unassessed' ||
       (!r[`${key}_grade`] && String(r[`${key}_eroa`] ?? '').trim() !== '' && number(r[`${key}_eroa`], true) === null))
       .map(([, abbreviation]) => abbreviation);
     if (unknown.length) return [`Regurgitation not assessed / insufficient data: ${joinEnglish(unknown)}`];
-    return findings.length ? [] : ['No significant valvular regurgitation.'];
+    return [];
   }
   function regImpression(r) {
     const groups = new Map();
@@ -114,11 +114,12 @@
       groups.get(f.grade).push(f.abbreviation);
     });
     const lines = [...groups].map(([grade, valves]) => `${grade} ${joinEnglish(valves)}`);
-    return [...lines, ...regStatus(r, lines)];
+    return [...lines, ...regWarnings(r)];
   }
   function regDetails(r) {
     const lines = regFindings(r).map(f => `${f.name}, ${f.grade}${f.ero === null ? '' : ` (EROA ${f.ero.toFixed(2)} cm²)`}`);
-    return [...lines, ...regStatus(r, lines)];
+    lines.push(...regWarnings(r));
+    return lines.length ? lines : ['No significant valvular regurgitation.'];
   }
 
   // ASE 2025 Figure 3. General sinus-rhythm pathway only.
